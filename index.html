@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurodegenerative Disease Risk Assessment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="container">
+            <div class="header-section">
+                <h1>Neurodegenerative Disease Risk Assessment</h1>
+                <p class="subtitle">A comprehensive screening tool for Alzheimer's, Parkinson's, and Dementia risk factors</p>
+            </div>
+            
+            <div class="intro-content">
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Purpose of This Assessment</h3>
+                        <p>This scientifically-based assessment evaluates your risk factors for neurodegenerative diseases by analyzing demographics, medical history, lifestyle factors, and early symptoms.</p>
+                        
+                        <div class="assessment-info">
+                            <div class="info-item">
+                                <strong>Duration:</strong> 10-15 minutes
+                            </div>
+                            <div class="info-item">
+                                <strong>Questions:</strong> 35+ evidence-based items
+                            </div>
+                            <div class="info-item">
+                                <strong>Privacy:</strong> No data stored permanently
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="disclaimer">
+                    <div class="card">
+                        <div class="card__body">
+                            <h4>Important Disclaimer</h4>
+                            <p><strong>This tool is for screening and educational purposes only.</strong> It does not provide medical diagnosis or replace professional healthcare consultation. Results should be discussed with a qualified healthcare provider for proper interpretation and follow-up recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <button class="btn btn--primary btn--lg" onclick="startAssessment()">Start Assessment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Consent & Demographics Page -->
+    <div id="consent-page" class="page">
+        <div class="container">
+            <div class="progress-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 10%"></div>
+                </div>
+                <span class="progress-text">Step 1 of 6</span>
+            </div>
+
+            <h2>Basic Information & Consent</h2>
+            
+            <div class="form-section">
+                <div class="form-group">
+                    <label class="form-label" for="age-range">Age Range*</label>
+                    <select class="form-control" id="age-range" name="ageRange" required>
+                        <option value="">Select your age range</option>
+                        <option value="0">Under 50</option>
+                        <option value="1">50-59 years</option>
+                        <option value="2">60-69 years</option>
+                        <option value="3">70-79 years</option>
+                        <option value="4">80+ years</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="sex">Sex*</label>
+                    <select class="form-control" id="sex" name="sex" required>
+                        <option value="">Select sex</option>
+                        <option value="0">Male</option>
+                        <option value="1">Female</option>
+                        <option value="2">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="education">Education Level*</label>
+                    <select class="form-control" id="education" name="education" required>
+                        <option value="">Select education level</option>
+                        <option value="0">Less than 12 years</option>
+                        <option value="1">12-15 years (High school/Some college)</option>
+                        <option value="2">16+ years (College degree or higher)</option>
+                    </select>
+                </div>
+
+                <div class="consent-section">
+                    <div class="form-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="consent" required>
+                            <span class="checkmark"></span>
+                            I understand this is a screening tool only and agree to discuss results with a healthcare provider if indicated. I consent to completing this assessment.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn--outline" onclick="goToPage('landing-page')">Back</button>
+                    <button class="btn btn--primary" onclick="validateAndProceed('consent-page', 'medical-page')">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medical History Section -->
+    <div id="medical-page" class="page">
+        <div class="container">
+            <div class="progress-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%"></div>
+                </div>
+                <span class="progress-text">Step 2 of 6: Medical History</span>
+            </div>
+
+            <h2>Medical History & Conditions</h2>
+            
+            <div class="questions-section">
+                <div class="question-card">
+                    <h4>Diabetes Status</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="diabetes" value="0"> No diabetes</label>
+                        <label><input type="radio" name="diabetes" value="1"> Pre-diabetes</label>
+                        <label><input type="radio" name="diabetes" value="2"> Type 2 diabetes</label>
+                        <label><input type="radio" name="diabetes" value="3"> Type 1 diabetes</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Blood Pressure</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="hypertension" value="0"> Normal blood pressure</label>
+                        <label><input type="radio" name="hypertension" value="1"> High blood pressure (controlled with medication)</label>
+                        <label><input type="radio" name="hypertension" value="2"> High blood pressure (uncontrolled)</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Depression or Mood Disorders</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="depression" value="0"> No depression</label>
+                        <label><input type="radio" name="depression" value="1"> Mild depression/anxiety</label>
+                        <label><input type="radio" name="depression" value="2"> Moderate depression</label>
+                        <label><input type="radio" name="depression" value="3"> Severe depression</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>History of Head Trauma</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="headTrauma" value="0"> No head injuries</label>
+                        <label><input type="radio" name="headTrauma" value="1"> Mild head injury (no loss of consciousness)</label>
+                        <label><input type="radio" name="headTrauma" value="2"> Moderate head injury (brief loss of consciousness)</label>
+                        <label><input type="radio" name="headTrauma" value="3"> Severe head injury (extended loss of consciousness)</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Sleep Disorders</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="sleepDisorders" value="0"> No sleep problems</label>
+                        <label><input type="radio" name="sleepDisorders" value="1"> Occasional insomnia</label>
+                        <label><input type="radio" name="sleepDisorders" value="2"> Sleep apnea</label>
+                        <label><input type="radio" name="sleepDisorders" value="3"> REM sleep behavior disorder</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn--outline" onclick="goToPage('consent-page')">Back</button>
+                <button class="btn btn--primary" onclick="validateAndProceed('medical-page', 'lifestyle-page')">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lifestyle Factors Section -->
+    <div id="lifestyle-page" class="page">
+        <div class="container">
+            <div class="progress-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 45%"></div>
+                </div>
+                <span class="progress-text">Step 3 of 6: Lifestyle Factors</span>
+            </div>
+
+            <h2>Lifestyle & Daily Habits</h2>
+            
+            <div class="questions-section">
+                <div class="question-card">
+                    <h4>Smoking Status</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="smoking" value="0"> Never smoked</label>
+                        <label><input type="radio" name="smoking" value="1"> Former smoker (quit >1 year ago)</label>
+                        <label><input type="radio" name="smoking" value="2"> Light smoker (<10 cigarettes/day)</label>
+                        <label><input type="radio" name="smoking" value="3"> Heavy smoker (≥10 cigarettes/day)</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Alcohol Consumption</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="alcohol" value="0"> No alcohol</label>
+                        <label><input type="radio" name="alcohol" value="1"> Light (1-3 drinks/week)</label>
+                        <label><input type="radio" name="alcohol" value="2"> Moderate (4-14 drinks/week)</label>
+                        <label><input type="radio" name="alcohol" value="3"> Heavy (>14 drinks/week)</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Physical Activity Level</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="physicalActivity" value="0"> Sedentary (<30 min/week)</label>
+                        <label><input type="radio" name="physicalActivity" value="1"> Light (30-90 min/week)</label>
+                        <label><input type="radio" name="physicalActivity" value="2"> Moderate (90-150 min/week)</label>
+                        <label><input type="radio" name="physicalActivity" value="3"> High (>150 min/week)</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Cognitive Activities</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="cognitiveActivity" value="0"> Low (TV, radio only)</label>
+                        <label><input type="radio" name="cognitiveActivity" value="1"> Moderate (occasional reading/puzzles)</label>
+                        <label><input type="radio" name="cognitiveActivity" value="2"> High (regular reading, learning)</label>
+                        <label><input type="radio" name="cognitiveActivity" value="3"> Very high (complex mental tasks daily)</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Social Engagement</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="socialEngagement" value="0"> Low (mostly alone)</label>
+                        <label><input type="radio" name="socialEngagement" value="1"> Moderate (weekly social contact)</label>
+                        <label><input type="radio" name="socialEngagement" value="2"> High (daily social interaction)</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Diet Quality</h4>
+                    <div class="radio-group">
+                        <label><input type="radio" name="diet" value="0"> Poor (processed foods, low vegetables)</label>
+                        <label><input type="radio" name="diet" value="1"> Average (mixed diet)</label>
+                        <label><input type="radio" name="diet" value="2"> Good (balanced, some fruits/vegetables)</label>
+                        <label><input type="radio" name="diet" value="3"> Mediterranean-style (high fish, vegetables, olive oil)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn--outline" onclick="goToPage('medical-page')">Back</button>
+                <button class="btn btn--primary" onclick="validateAndProceed('lifestyle-page', 'symptoms-page')">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Symptoms & Function Section -->
+    <div id="symptoms-page" class="page">
+        <div class="container">
+            <div class="progress-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%"></div>
+                </div>
+                <span class="progress-text">Step 4 of 6: Symptoms & Function</span>
+            </div>
+
+            <h2>Current Symptoms & Daily Function</h2>
+            
+            <div class="questions-section">
+                <div class="question-card">
+                    <h4>Memory Complaints</h4>
+                    <p class="question-description">Do you or others notice memory problems?</p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="memoryComplaints" value="0"> No memory concerns</label>
+                        <label><input type="radio" name="memoryComplaints" value="1"> Mild forgetfulness (names, items)</label>
+                        <label><input type="radio" name="memoryComplaints" value="2"> Moderate memory issues (appointments, conversations)</label>
+                        <label><input type="radio" name="memoryComplaints" value="3"> Severe memory problems (recent events, familiar people)</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Motor Symptoms</h4>
+                    <p class="question-description">Movement-related symptoms you may experience:</p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="motorSymptoms" value="0"> No motor symptoms</label>
+                        <label><input type="radio" name="motorSymptoms" value="1"> Mild stiffness or slight tremor</label>
+                        <label><input type="radio" name="motorSymptoms" value="2"> Noticeable tremor, stiffness, or slow movement</label>
+                        <label><input type="radio" name="motorSymptoms" value="3"> Significant motor difficulties affecting daily activities</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Mood & Behavior Changes</h4>
+                    <p class="question-description">Changes in personality, mood, or behavior:</p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="moodChanges" value="0"> No mood changes</label>
+                        <label><input type="radio" name="moodChanges" value="1"> Mild irritability or mood changes</label>
+                        <label><input type="radio" name="moodChanges" value="2"> Moderate personality changes</label>
+                        <label><input type="radio" name="moodChanges" value="3"> Significant behavioral or personality changes</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Functional Decline</h4>
+                    <p class="question-description">Difficulty with complex daily activities:</p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="functionalDecline" value="0"> No functional difficulties</label>
+                        <label><input type="radio" name="functionalDecline" value="1"> Mild difficulty with complex tasks</label>
+                        <label><input type="radio" name="functionalDecline" value="2"> Moderate difficulty with planning or organizing</label>
+                        <label><input type="radio" name="functionalDecline" value="3"> Significant functional impairment</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn--outline" onclick="goToPage('lifestyle-page')">Back</button>
+                <button class="btn btn--primary" onclick="validateAndProceed('symptoms-page', 'advanced-page')">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced Tests Section (Optional) -->
+    <div id="advanced-page" class="page">
+        <div class="container">
+            <div class="progress-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 85%"></div>
+                </div>
+                <span class="progress-text">Step 5 of 6: Advanced Tests (Optional)</span>
+            </div>
+
+            <h2>Advanced Motor & Cognitive Tests</h2>
+            <p class="page-description">These optional tests can provide additional insights into motor function and cognitive performance.</p>
+            
+            <div class="questions-section">
+                <div class="question-card">
+                    <h4>Overall Health Rating</h4>
+                    <p class="question-description">How would you rate your overall health?</p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="overallHealth" value="3"> Excellent</label>
+                        <label><input type="radio" name="overallHealth" value="2"> Good</label>
+                        <label><input type="radio" name="overallHealth" value="1"> Fair</label>
+                        <label><input type="radio" name="overallHealth" value="0"> Poor</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Family History</h4>
+                    <p class="question-description">Family history of dementia, Alzheimer's, or Parkinson's:</p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="familyHistory" value="0"> No family history</label>
+                        <label><input type="radio" name="familyHistory" value="1"> Distant relatives affected</label>
+                        <label><input type="radio" name="familyHistory" value="2"> Parent or sibling affected</label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h4>Sleep Quality</h4>
+                    <p class="question-description">How would you rate your sleep quality?</p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="sleepQuality" value="3"> Excellent (7-9 hours, restful)</label>
+                        <label><input type="radio" name="sleepQuality" value="2"> Good (6-8 hours, mostly restful)</label>
+                        <label><input type="radio" name="sleepQuality" value="1"> Fair (5-7 hours, some difficulty)</label>
+                        <label><input type="radio" name="sleepQuality" value="0"> Poor (<5 hours or very restless)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn--outline" onclick="goToPage('symptoms-page')">Back</button>
+                <button class="btn btn--outline" onclick="skipToResults()">Skip Advanced Tests</button>
+                <button class="btn btn--primary" onclick="validateAndProceed('advanced-page', 'results-page')">Calculate Results</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Page -->
+    <div id="results-page" class="page">
+        <div class="container">
+            <div class="progress-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%"></div>
+                </div>
+                <span class="progress-text">Assessment Complete</span>
+            </div>
+
+            <h2>Your Risk Assessment Results</h2>
+            
+            <div class="results-overview">
+                <div class="risk-meter-container">
+                    <h3>Overall Risk Level</h3>
+                    <div class="risk-meter">
+                        <div class="risk-gauge" id="risk-gauge">
+                            <div class="risk-needle" id="risk-needle"></div>
+                            <div class="risk-labels">
+                                <span class="low">Low</span>
+                                <span class="moderate">Moderate</span>
+                                <span class="high">High</span>
+                            </div>
+                        </div>
+                        <div class="risk-score" id="risk-score-display">
+                            <span class="score-value" id="score-value">0.0</span>
+                            <span class="score-label" id="score-label">Low Risk</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="risk-breakdown">
+                    <h3>Risk Factor Breakdown</h3>
+                    <div class="factor-chart" id="factor-chart">
+                        <!-- Risk factors will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="recommendations-section">
+                <h3>Personalized Recommendations</h3>
+                <div class="recommendations-list" id="recommendations-list">
+                    <!-- Recommendations will be populated here -->
+                </div>
+            </div>
+
+            <div class="action-items">
+                <h3>Next Steps</h3>
+                <div class="next-steps" id="next-steps">
+                    <!-- Next steps will be populated here -->
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn--outline" onclick="restartAssessment()">Take Again</button>
+                <button class="btn btn--secondary" onclick="printResults()">Save Results</button>
+                <button class="btn btn--primary" onclick="goToResources()">View Resources</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources Page -->
+    <div id="resources-page" class="page">
+        <div class="container">
+            <h2>Additional Resources & Information</h2>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h4>Healthcare Provider Discussion</h4>
+                    <p>Use these questions when discussing results with your healthcare provider:</p>
+                    <ul>
+                        <li>What do my risk scores mean for my individual situation?</li>
+                        <li>Which modifiable factors should I focus on first?</li>
+                        <li>Do you recommend additional testing or evaluation?</li>
+                        <li>How often should I reassess my risk?</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h4>Educational Resources</h4>
+                    <ul>
+                        <li><a href="https://www.alz.org" target="_blank">Alzheimer's Association</a></li>
+                        <li><a href="https://www.parkinson.org" target="_blank">Parkinson's Foundation</a></li>
+                        <li><a href="https://www.nia.nih.gov" target="_blank">National Institute on Aging</a></li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h4>Risk Reduction Strategies</h4>
+                    <ul>
+                        <li>Regular physical exercise (150+ minutes/week)</li>
+                        <li>Cognitive engagement and lifelong learning</li>
+                        <li>Social connection and community involvement</li>
+                        <li>Mediterranean diet and brain-healthy nutrition</li>
+                        <li>Quality sleep (7-9 hours nightly)</li>
+                        <li>Stress management and mental health care</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn--outline" onclick="goToPage('results-page')">Back to Results</button>
+                <button class="btn btn--primary" onclick="restartAssessment()">New Assessment</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

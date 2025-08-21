@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alzheimer's Disease Prediction System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .file-upload {
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            background: #f8f9ff;
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .prediction-result {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .prediction-result.demented {
+            background: #ffe6e6;
+            border: 2px solid #ff6b6b;
+            color: #c92a2a;
+        }
+
+        .prediction-result.nondemented {
+            background: #e6ffe6;
+            border: 2px solid #51cf66;
+            color: #2b8a3e;
+        }
+
+        .confidence-bar {
+            width: 100%;
+            height: 20px;
+            background: #e1e5e9;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #51cf66, #4dabf7);
+            transition: width 0.5s ease;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #ffe6e6;
+            color: #c92a2a;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: none;
+        }
+
+        .success {
+            background: #e6ffe6;
+            color: #2b8a3e;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: none;
+        }
+
+        .model-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Alzheimer's Disease Prediction System</h1>
+            <p>Advanced ML-powered early detection using XGBoost classifier</p>
+        </div>
+
+        <div class="main-content">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('predict')">Single Prediction</button>
+                <button class="tab" onclick="showTab('batch')">Batch Prediction</button>
+                <button class="tab" onclick="showTab('train')">Train Model</button>
+                <button class="tab" onclick="showTab('info')">Model Info</button>
+            </div>
+
+            <!-- Single Prediction Tab -->
+            <div id="predict" class="tab-content active">
+                <h2>Patient Information Form</h2>
+                <form id="predictionForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gender">Gender:</label>
+                            <select id="gender" name="M/F" required>
+                                <option value="">Select Gender</option>
+                                <option value="M">Male</option>
+                                <option value="F">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age:</label>
+                            <input type="number" id="age" name="Age" min="18" max="120" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="education">Education (Years):</label>
+                            <input type="number" id="education" name="EDUC" min="0" max="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ses">Socioeconomic Status (1-5):</label>
+                            <select id="ses" name="SES">
+                                <option value="">Select SES</option>
+                                <option value="1">1 (Highest)</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5 (Lowest)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mmse">MMSE Score (0-30):</label>
+                            <input type="number" id="mmse" name="MMSE" min="0" max="30" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cdr">CDR Score:</label>
+                            <select id="cdr" name="CDR" required>
+                                <option value="">Select CDR</option>
+                                <option value="0">0 (Normal)</option>
+                                <option value="0.5">0.5 (Very Mild)</option>
+                                <option value="1">1 (Mild)</option>
+                                <option value="2">2 (Moderate)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="etiv">eTIV (Total Intracranial Volume):</label>
+                            <input type="number" id="etiv" name="eTIV" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nwbv">nWBV (Whole Brain Volume):</label>
+                            <input type="number" id="nwbv" name="nWBV" step="0.001" min="0" max="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="asf">ASF (Atlas Scaling Factor):</label>
+                            <input type="number" id="asf" name="ASF" step="0.001" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">Predict Alzheimer's Risk</button>
+                </form>
+
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Processing prediction...</p>
+                </div>
+
+                <div id="predictionResults" class="results"></div>
+            </div>
+
+            <!-- Batch Prediction Tab -->
+            <div id="batch" class="tab-content">
+                <h2>Batch Prediction</h2>
+                <p>Upload a CSV file with patient data for bulk predictions.</p>
+
+                <div class="file-upload" onclick="document.getElementById('batchFile').click()">
+                    <p>📁 Click to upload CSV file</p>
+                    <p style="font-size: 14px; color: #666;">Supports CSV files with patient data</p>
+                </div>
+                <input type="file" id="batchFile" accept=".csv" style="display: none;">
+
+                <button class="btn" onclick="processBatchPrediction()">Process Batch Prediction</button>
+
+                <div id="batchResults" class="results"></div>
+            </div>
+
+            <!-- Train Model Tab -->
+            <div id="train" class="tab-content">
+                <h2>Train New Model</h2>
+                <p>Upload training data to train a new XGBoost model.</p>
+
+                <div class="file-upload" onclick="document.getElementById('trainFile').click()">
+                    <p>📊 Click to upload training CSV file</p>
+                    <p style="font-size: 14px; color: #666;">Must include 'Group' column with labels</p>
+                </div>
+                <input type="file" id="trainFile" accept=".csv" style="display: none;">
+
+                <button class="btn" onclick="trainModel()">Train Model</button>
+
+                <div id="trainResults" class="results"></div>
+            </div>
+
+            <!-- Model Info Tab -->
+            <div id="info" class="tab-content">
+                <h2>Model Information</h2>
+                <button class="btn" onclick="getModelInfo()">Refresh Model Info</button>
+
+                <div id="modelInfo" class="model-info">
+                    <p>Click "Refresh Model Info" to get current model status.</p>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error"></div>
+            <div id="successMessage" class="success"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000';
+
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => errorDiv.style.display = 'none', 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            setTimeout(() => successDiv.style.display = 'none', 5000);
+        }
+
+        // Single prediction form submission
+        document.getElementById('predictionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const loadingDiv = document.getElementById('loading');
+            const resultsDiv = document.getElementById('predictionResults');
+
+            loadingDiv.style.display = 'block';
+            resultsDiv.style.display = 'none';
+
+            // Collect form data
+            const formData = new FormData(this);
+            const data = {};
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/predict`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    displayPredictionResult(result);
+                } else {
+                    showError(result.error || 'Prediction failed');
+                }
+            } catch (error) {
+                showError('Connection error. Please make sure the API server is running.');
+            } finally {
+                loadingDiv.style.display = 'none';
+            }
+        });
+
+        function displayPredictionResult(result) {
+            const resultsDiv = document.getElementById('predictionResults');
+            const prediction = result.prediction;
+
+            const isDemented = prediction.prediction === 'Demented';
+            const confidence = Math.round(prediction.confidence * 100);
+
+            resultsDiv.innerHTML = `
+                <div class="prediction-result ${isDemented ? 'demented' : 'nondemented'}">
+                    <h3>Prediction Result</h3>
+                    <h2>${prediction.prediction}</h2>
+                    <p>Confidence: ${confidence}%</p>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width: ${confidence}%"></div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <p><strong>Probability Details:</strong></p>
+                        <p>Demented: ${Math.round(prediction.probabilities.Demented * 100)}%</p>
+                        <p>Non-demented: ${Math.round(prediction.probabilities.Nondemented * 100)}%</p>
+                    </div>
+                </div>
+            `;
+
+            resultsDiv.classList.add('show');
+        }
+
+        async function processBatchPrediction() {
+            const fileInput = document.getElementById('batchFile');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                showError('Please select a CSV file');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/predict_batch`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    displayBatchResults(result);
+                    showSuccess(`Processed ${result.total_predictions} predictions`);
+                } else {
+                    showError(result.error || 'Batch prediction failed');
+                }
+            } catch (error) {
+                showError('Connection error. Please make sure the API server is running.');
+            }
+        }
+
+        function displayBatchResults(result) {
+            const resultsDiv = document.getElementById('batchResults');
+
+            let html = `<h3>Batch Prediction Results (${result.total_predictions} patients)</h3>`;
+
+            result.predictions.forEach((pred, index) => {
+                const prediction = pred.prediction;
+                const isDemented = prediction.prediction === 'Demented';
+                const confidence = Math.round(prediction.confidence * 100);
+
+                html += `
+                    <div class="prediction-result ${isDemented ? 'demented' : 'nondemented'}" style="margin: 10px 0; padding: 15px;">
+                        <h4>Patient ${index + 1}</h4>
+                        <p><strong>Prediction:</strong> ${prediction.prediction} (${confidence}% confidence)</p>
+                    </div>
+                `;
+            });
+
+            resultsDiv.innerHTML = html;
+            resultsDiv.classList.add('show');
+        }
+
+        async function trainModel() {
+            const fileInput = document.getElementById('trainFile');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                showError('Please select a training CSV file');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/train`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    displayTrainingResults(result);
+                    showSuccess('Model trained successfully!');
+                } else {
+                    showError(result.error || 'Training failed');
+                }
+            } catch (error) {
+                showError('Connection error. Please make sure the API server is running.');
+            }
+        }
+
+        function displayTrainingResults(result) {
+            const resultsDiv = document.getElementById('trainResults');
+            const results = result.results;
+
+            let html = `
+                <h3>Training Results</h3>
+                <p><strong>Training Accuracy:</strong> ${(results.train_accuracy * 100).toFixed(2)}%</p>
+                <p><strong>Test Accuracy:</strong> ${(results.test_accuracy * 100).toFixed(2)}%</p>
+                <p><strong>Cross-Validation Score:</strong> ${(results.cv_scores.reduce((a,b) => a+b) / results.cv_scores.length * 100).toFixed(2)}%</p>
+
+                <h4>Feature Importance:</h4>
+                <ul>
+            `;
+
+            Object.entries(results.feature_importance)
+                .sort(([,a], [,b]) => b - a)
+                .forEach(([feature, importance]) => {
+                    html += `<li>${feature}: ${(importance * 100).toFixed(2)}%</li>`;
+                });
+
+            html += '</ul>';
+
+            resultsDiv.innerHTML = html;
+            resultsDiv.classList.add('show');
+        }
+
+        async function getModelInfo() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/model_info`);
+                const result = await response.json();
+
+                if (response.ok) {
+                    displayModelInfo(result);
+                } else {
+                    showError(result.error || 'Failed to get model info');
+                }
+            } catch (error) {
+                showError('Connection error. Please make sure the API server is running.');
+            }
+        }
+
+        function displayModelInfo(info) {
+            const infoDiv = document.getElementById('modelInfo');
+
+            let html = `
+                <h3>Current Model Information</h3>
+                <p><strong>Model Type:</strong> ${info.model_type}</p>
+                <p><strong>Status:</strong> ${info.is_trained ? 'Trained' : 'Not Trained'}</p>
+            `;
+
+            if (info.feature_names) {
+                html += `
+                    <p><strong>Features:</strong></p>
+                    <ul>
+                        ${info.feature_names.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                `;
+            }
+
+            if (info.classes) {
+                html += `<p><strong>Classes:</strong> ${info.classes.join(', ')}</p>`;
+            }
+
+            infoDiv.innerHTML = html;
+        }
+
+        // Check API health on page load
+        window.addEventListener('load', async function() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/health`);
+                const result = await response.json();
+
+                if (response.ok) {
+                    if (result.model_trained) {
+                        showSuccess('Model is ready for predictions!');
+                    } else {
+                        showError('Model not trained yet. Please upload training data.');
+                    }
+                }
+            } catch (error) {
+                showError('API server is not running. Please start the Flask API server.');
+            }
+        });
+    </script>
+</body>
+</html>
